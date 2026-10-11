@@ -167,36 +167,36 @@ https://usage.imagemagick.org/draw/#paths
     - on each =channel= (set by -channel)
 - no user defined functions
 - ; statement (? does not return a value
-- conditional:
-  - if(COND,S1,S2)
-  - ternary operator - COND ? S1 : S2
-- iterators: while(COND,S) do(S,COND) for(INIT,COND,S)
-- constants: E, Epsilon, Opaque, Phi, Pi, QuantumRange, QuantumScale, Transparent
-- pixels:
-  - normalized 0-1
-  - alpha 0=transparent
-  - p[?,?].r relative indexing
-  - p{?,?}.r absolute indexing
-- misc functions
-  - magicktime/0 epoch
-  - channel/[0-5]: to set values to different channels
-  - debug      erf
 
-*** math functions
+*** conditional
+- if(COND,S1,S2)
+- ternary operator - COND ? S1 : S2
+  - cannot be nested (?)
+*** iterators
+- for(INIT,COND,STATEMENTS)
+- while(COND,STATEMENTS)
+- do(STATEMENTS,COND)
+*** constants
+
+- Pi, Phi, E (Both Capitalized or lowercase)
+- Epsilon, Opaque, QuantumRange, QuantumScale, Transparent
+
+*** functions
+**** numeric
 
 https://github.com/ImageMagick/ImageMagick/blob/main/MagickCore/fx.c
 
-|---------+-------+-------+-------+--------+---------|
-| cos     | cosh  |       | acos  | acosh  |         |
-| sin     | sinh  | sinc  | asin  | asinh  |         |
-| tan     | tanh  |       | atan  | atanh  | atan2/2 |
-| pow/2   | exp   | ln    | log   | logtwo |         |
-| hypot/2 | gauss | sqrt  | gcd/2 | squish |         |
-| airy    | jinc  | j1    | j2    | drc/2  |         |
-| int     | ceil  | floor | round | trunc  |         |
-| max/2   | min/2 | mod/2 |       |        |         |
-| abs     |       |       |       |        |         |
-|---------+-------+-------+-------+--------+---------|
+|---------+---------+--------+---------+----------+---------|
+| cos     | cosh    |        | acos    | acosh    |         |
+| sin     | sinh    | sinc   | asin    | asinh    |         |
+| tan     | tanh    |        | atan    | atanh    | atan2/2 |
+| pow/2   | exp/1   | ln/1   | log/1   | logtwo/1 |         |
+| hypot/2 | gauss/1 | sqrt/1 | gcd/2   | squish/1 |         |
+| int     | ceil    | floor  | round/0 | trunc    |         |
+| abs/1   |         |        |         |          |         |
+| max/2   | min/2   | mod/2  |         |          |         |
+| airy/1  | jinc/1  | j0/1   | j1/1    | drc/2    |         |
+|---------+---------+--------+---------+----------+---------|
 
 |--------+----------------------------|
 | rand/0 | between 0 and 1            |
@@ -207,43 +207,69 @@ https://github.com/ImageMagick/ImageMagick/blob/main/MagickCore/fx.c
 | alt    | 1.0 if even, -1.0 if odd   |
 |--------+----------------------------|
 
+**** other
+- magicktime/0 epoch
+- srgb(), srgba(), rgb(), rgba(), cmyk(), cmyka(), hsl(), hsla(), etc.
+  - takes values from 0 to 255
+- channel/[0-5]: to set values to different output channels
+  - channel(1,1,1) - set r=1 g=1 b=1, because you cannot assign to non user symbols
+- debug      erf
 *** symbols
-- ALL single character symbols are reserved
+- all single character symbols are reserved
+- names can only contain letters
 - case insensitive
-|--------+------------------+----------|
-|  <c>   |       <c>        |          |
-|   i    |  column offset   |          |
-|   j    |    row offset    |          |
-|   p    | pixel to use ??? | 2d array |
-|   z    |  channel depth   |          |
-|  all   |   all channels   |          |
-|  this  |   this channel   |          |
-|--------+------------------+----------|
+- cannot assign values to single character reserved symbols. Use ~channel()~ for colors.
+**** in current pixel
+see also pixel props below
+|----------+---------------+----------|
+|   <c>    |      <c>      |          |
+|    i     | column offset | number   |
+|    j     |  row offset   | number   |
+|    z     | channel depth |          |
+|    w     |     width     | number   |
+|    h     |    height     | number   |
+|   all    | all channels  |          |
+|   this   | this channel  |          |
+|----------+---------------+----------|
+**** image list
+|------+------------------+--------|
+| <c>  |       <c>        |        |
+|  u   |       fst        | image  |
+|  v   |       snd        | image  |
+|  s   |     current      | image  |
+|  t   |  idx of current  | number |
+|  n   | number of images | number |
+| u[N] |       nth        | image  |
+| u[t] |     current      |        |
+|------+------------------+--------|
 **** image attributes
 |---------------------+-------------------|
-|         <c>         |                   |
-|          w          | this image width  |
-|          h          | this image height |
-|         .p          | image pixels      |
-|       .depth        |                   |
-|      .kurtosis      |                   |
-|       .maxima       |                   |
-|        .mean        |                   |
-|       .minima       |                   |
-|    .resolution.x    |                   |
-|    .resolution.y    |                   |
-|      .skewness      |                   |
+| .w                  | this image width  |
+| .h                  | this image height |
+| .p                  | image pixels      |
+| .depth              |                   |
+| .kurtosis           |                   |
+| .maxima             |                   |
+| .mean               |                   |
+| .minima             |                   |
+| .resolution.x       |                   |
+| .resolution.y       |                   |
+| .skewness           |                   |
 | .standard_deviation |                   |
 |---------------------+-------------------|
-**** page
-|-------------+----------|
-|     <c>     |          |
-| page.width  |          |
-| page.height |          |
-|   page.x    | x offset |
-|   page.y    | y offset |
-|-------------+----------|
 **** pixel
+- fractional indexing *p* returns an *-interpolate* value
+- values outside image, return a value dictated by *-virtual-pixel*
+- normalized 0-1
+- alpha 0=transparent
+|----------+----------------------------------+----------|
+| p        | pixel to use                     | 2d array |
+| p[-1]    | relative left pixel              | pixel    |
+| p[-1,-1] | relative left-up pixel           | pixel    |
+| p{0,0}   | absolute pixel on the upper-left | pixel    |
+| p{12,34} | absolute pixel col=12,row=34     | pixel    |
+|----------+----------------------------------+----------|
+***** attributes
 |------------+---------|
 |    <c>     |         |
 |     r      | red     |
@@ -261,17 +287,14 @@ https://github.com/ImageMagick/ImageMagick/blob/main/MagickCore/fx.c
 | lightness  |         |
 |    luma    |         |
 |------------+---------|
-**** image list
-|------+------------------------+--------|
-| <c>  |          <c>           |        |
-|  u   |          fst           | image  |
-|  v   |          snd           | image  |
-|  s   |        current         | image  |
-|  t   | index of current image | number |
-|  n   |    number of images    | number |
-| u[N] |          Nth           | image  |
-| u[t] |        current         |        |
-|------+------------------------+--------|
+**** page
+|-------------+----------|
+|     <c>     |          |
+| page.width  |          |
+| page.height |          |
+|   page.x    | x offset |
+|   page.y    | y offset |
+|-------------+----------|
 *** vs GLSL
 
 - texture(t,uv)
