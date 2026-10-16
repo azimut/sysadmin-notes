@@ -137,6 +137,7 @@ https://usage.imagemagick.org/draw/#paths
 |-----------+------|
 ** -fx operator
 
+- code https://github.com/ImageMagick/ImageMagick/blob/main/MagickCore/fx.c
 - https://imagemagick.org/script/fx.php
 - https://im.snibgo.com/fxnew.htm
 - https://usage.imagemagick.org/transform/#fx
@@ -167,6 +168,19 @@ https://usage.imagemagick.org/draw/#paths
     - on each =channel= (set by -channel)
 - no user defined functions
 - ; statement (? does not return a value
+
+*** operators
+
+in order of precedence
+
+#+begin_src
+  ^ (power), unary -, *, /, % (modulo), +,-,
+  <<, >>, <, <=, >, >=,
+  +=, -=, *=, /=, %=, <<= , >>=, &=, |=, ++, --, ==, !=,
+  & (bitwise AND), | (bitwise OR), ~ (bitwise NOT),
+  && (logical AND), || (logical OR), ! (logical NOT),
+  ?: (ternary conditional)
+#+end_src
 
 *** conditional
 - if(COND,S1,S2)
@@ -358,9 +372,22 @@ https://usage.imagemagick.org/basics/#option_stack
 | shave  |  100x0 | removes from both sides                |
 |--------+--------+----------------------------------------|
 
-1) Creation: add 1 image
-   - file.png xc: canvas: logo: rose: gradient: radial-gradient: plasma: tile: pattern: label: caption: text:
-     - xc: X Constant image
+1) Creation: add 1 image https://imagemagick.org/formats/
+   - file.png
+   - logo:    640x480
+   - wizard:  480x640
+   - granite: 128x128
+   - rose:     70x46
+   - xc: X Constant image
+   - pattern: https://imagemagick.org/formats/#builtin-patterns
+   - canvas:
+   - gradient:
+   - radial-gradient:
+   - plasma:
+   - tile:
+   - label:
+   - caption:
+   - text:
 
 2) Simple Image Processing:
    - they modify ALL images in memory, separately
