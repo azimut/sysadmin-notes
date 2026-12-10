@@ -1,7 +1,7 @@
 #+TITLE: ffmpeg
 
 - 2000
-- Fast Forward ffmpeg
+- Fast Forward mpeg
 
 - tool https://www.scenedetect.com/
 - tool (dead) https://zackoverflow.dev/writing/ffmpeg-guide
@@ -133,7 +133,9 @@ taylor(expr, x, idx)
 
     Note, when you have the derivatives at y instead of 0, taylor(expr, x-y) can be used.
 
-** encoders            (-vcodec -codec:v)
+* encoders
+
+-vcodec -codec:v
 
 #+begin_src sh
   $ ffmpeg -encoders
@@ -150,6 +152,10 @@ taylor(expr, x, idx)
 
 - source filters: do NOT have inputs
 - sink filters: do NOT generate outputs
+
+* filters
+
+- https://trac.ffmpeg.org/wiki/Xfade
 
 ** simple filters      (-vf/-af/-filter:v/-filter:a)
 
@@ -208,7 +214,7 @@ https://ffmpeg.org/ffmpeg-filters.html
     $ ffmpeg .. -map '[foo]' output1.mp4 -map '[bar]' output2.mp4
   #+end_src
 
-** Filter: geq
+** geq
 
 - Generates video from expression
 - 0,0 at top left
@@ -226,7 +232,7 @@ https://ffmpeg.org/ffmpeg-filters.html
   - cb(x,y) - " of blue-difference chroma plane
   - cr(x,y) - " of red-difference chroma plane
 
-** Filter: avalsrc
+** avalsrc
 
 - https://hhsprings.bitbucket.io/docs/programming/examples/ffmpeg/audio_sources/aevalsrc.html
 - Generates audio from expression

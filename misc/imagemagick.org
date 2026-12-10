@@ -370,6 +370,9 @@ https://usage.imagemagick.org/basics/#option_stack
 | crop   |  100x0 | outputs exact size given, and the rest |
 |        | +100+0 | removes from left side                 |
 | shave  |  100x0 | removes from both sides                |
+| chop   |  0x100 | removes 100 height stripe              |
+| trim   |        |                                        |
+| scale  |        |                                        |
 |--------+--------+----------------------------------------|
 
 1) Creation: add 1 image https://imagemagick.org/formats/
