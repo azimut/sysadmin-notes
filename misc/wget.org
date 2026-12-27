@@ -53,6 +53,13 @@
 | -l  DEPTH    | --level=DEPTH          | number of levels to retrieve           |
 |              |                        | (default=5) (infinite=0)               |
 |--------------+------------------------+----------------------------------------|
+* snippets
+
+- download files
+  #+begin_src
+    $ wget --limit-rate=100k -c -np -r -l 4 -R "html,htm,php,asp,aspx" URL
+  #+end_src
+
 * articles
 
 - https://daniel.haxx.se/docs/curl-vs-wget.html
